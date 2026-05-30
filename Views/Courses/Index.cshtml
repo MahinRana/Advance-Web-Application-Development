@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Course_Enrollment_System.Models.Course>
+<h2>Available Courses</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Code</th>
+            <th>Credits</th>
+            <th>Instructor</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var course in Model)
+        {
+            <tr>
+                <td>@course.Title</td>
+                <td>@course.Code</td>
+                <td>@course.Credits</td>
+                <td>@course.Instructor</td>
+                <td>@(course.IsOpen ? "Open" : "Closed")</td>
+                <td>
+                    <a asp-action="Details" asp-route-code="@course.Code">Details</a> |
+                    <a asp-controller="Enrolment" asp-action="Apply" asp-route-courseCode="@course.Code">Apply</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,65 @@
+﻿@model Course_Enrollment_System.Models.EnrolmentApplication
+@{
+    ViewData["Title"] = "Apply for Course";
+}
+<h2>Course Enrolment Form</h2>
+
+<form asp-action="Apply" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="StudentName"></label>
+        <input asp-for="StudentName" class="form-control" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StudentEmail"></label>
+        <input asp-for="StudentEmail" class="form-control" />
+        <span asp-validation-for="StudentEmail" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StudentId"></label>
+        <input asp-for="StudentId" class="form-control" />
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CourseCode"></label>
+        <input asp-for="CourseCode" class="form-control" readonly />
+        <span asp-validation-for="CourseCode" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PreferredStartDate"></label>
+        <input asp-for="PreferredStartDate" class="form-control" type="date" />
+        <span asp-validation-for="PreferredStartDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="StudyMode"></label>
+        <select asp-for="StudyMode" asp-items="ViewBag.StudyModes" class="form-control"></select>
+        <span asp-validation-for="StudyMode" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PersonalStatement"></label>
+        <textarea asp-for="PersonalStatement" class="form-control"></textarea>
+        <span asp-validation-for="PersonalStatement" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input asp-for="AgreedToTerms" class="form-check-input" />
+        <label class="form-check-label" asp-for="AgreedToTerms">I agree to the terms and conditions</label>
+        <span asp-validation-for="AgreedToTerms" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit Application</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

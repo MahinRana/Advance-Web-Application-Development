@@ -1,0 +1,9 @@
+﻿@model Course_Enrollment_System.Models.Course
+<h2>@Model.Title</h2>
+<ul>
+    <li>Code: @Model.Code</li>
+    <li>Credits: @Model.Credits</li>
+    <li>Instructor: @Model.Instructor</li>
+    <li>Status: @(Model.IsOpen ? "Open" : "Closed")</li>
+</ul>
+<a asp-controller="Enrolment" asp-action="Apply" asp-route-courseCode="@Model.Code">Apply Now</a>
