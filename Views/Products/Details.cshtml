@@ -1,0 +1,12 @@
+﻿@model Assignment1.Models.Product
+
+<h2>Product Details</h2>
+<p><strong>ID:</strong> @Model.Id</p>
+<p><strong>Name:</strong> @Model.Name</p>
+<p><strong>Category:</strong> @Model.Category</p>
+<p><strong>Price:</strong> @Model.Price.ToString("C")</p>
+<p><strong>In Stock:</strong> @(Model.InStock ? "Yes" : "No")</p>
+<p><strong>Date Added:</strong> @Model.DateAdded.ToShortDateString()</p>
+<p><strong>New Arrival:</strong> @(Model.IsNewArrival ? "Yes" : "No")</p>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
