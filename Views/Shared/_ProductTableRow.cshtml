@@ -1,0 +1,12 @@
+﻿@model Assignment1.Models.Product
+
+<tr>
+    <td>@Model.Name</td>
+    <td>@Model.Category</td>
+    <td>@Model.Price.ToString("C")</td>
+    <td>@(Model.InStock ? "Available" : "Out of Stock")</td>
+    <td>@(Model.IsNewArrival ? "Yes" : "No")</td>
+    <td>
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">View Details</a>
+    </td>
+</tr>

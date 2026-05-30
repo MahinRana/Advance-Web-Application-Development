@@ -1,33 +1,27 @@
 ﻿@model IEnumerable<Assignment1.Models.Product>
 @{
     var categoryName = ViewData["Category"] as string;
+    ViewData["Title"] = $"{categoryName} Products";
 }
 
 <h2>@categoryName Products</h2>
+<p>Found @Model.Count() results.</p>
 
-@if (!Model.Any())
-{
-    <p>No products found in this category.</p>
-}
-else
-{
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Price</th>
-                <th>In Stock</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.Name</td>
-                    <td>@item.Price.ToString("C")</td>
-                    <td>@(item.InStock ? "Available" : "Out of Stock")</td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>New Arrival</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            @await Html.PartialAsync("_ProductTableRow", product)
+        }
+    </tbody>
+</table>

@@ -1,12 +1,17 @@
 ﻿@model Assignment1.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+}
 
-<h2>Product Details</h2>
-<p><strong>ID:</strong> @Model.Id</p>
-<p><strong>Name:</strong> @Model.Name</p>
+<h2>@Model.Name</h2>
 <p><strong>Category:</strong> @Model.Category</p>
 <p><strong>Price:</strong> @Model.Price.ToString("C")</p>
 <p><strong>In Stock:</strong> @(Model.InStock ? "Yes" : "No")</p>
-<p><strong>Date Added:</strong> @Model.DateAdded.ToShortDateString()</p>
-<p><strong>New Arrival:</strong> @(Model.IsNewArrival ? "Yes" : "No")</p>
+<p><strong>Date Added:</strong> @Model.DateAdded.ToString("MMMM d, yyyy")</p>
 
-<a asp-action="Index" class="btn btn-secondary">Back to List</a>
+@if (Model.IsNewArrival)
+{
+    <div class="alert alert-info">This is a new arrival!</div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to All Products</a>

@@ -1,0 +1,17 @@
+﻿@model Assignment1.Models.Product
+
+<div class="card m-2" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">@Model.Category - @Model.Price.ToString("C")</p>
+        <span class="badge @(Model.InStock ? "bg-success" : "bg-danger")">
+            @(Model.InStock ? "In Stock" : "Out of Stock")
+        </span>
+        @if (Model.IsNewArrival)
+        {
+            <span class="badge bg-info text-dark">New Arrival</span>
+        }
+        <br />
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary mt-2">View Details</a>
+    </div>
+</div>
